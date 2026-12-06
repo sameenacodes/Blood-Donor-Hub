@@ -1,0 +1,3 @@
+# Database (urgentalert_db, MySQL 8)
+users 1-1 donors. blood_requests 1-N tracking_tokens, donor_matches, suspicious_requests, request_audit_logs, donation_history. donors 1-N donor_matches, donation_history. blood_banks 1-N blood_bank_stock. users 1-N notifications. demand_prediction_logs is standalone.
+Key constraints: UNIQUE(donor_matches.request_id, donor_id) prevents repeat notification; UNIQUE(tracking_tokens.token_hash); UNIQUE(blood_bank_stock.blood_bank_id, blood_group); CHECK units_required 1..20; DECIMAL(10,7) coordinates; ENUMs for blood group and statuses. Patients have no user row; requester details live in blood_requests. Seed data is demonstration-only.

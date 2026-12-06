@@ -1,0 +1,48 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-ua-bg font-sans text-ua-navy antialiased; background-image: radial-gradient(1000px 500px at 85% -10%, rgba(220,32,43,.08), transparent), radial-gradient(800px 400px at -10% 20%, rgba(37,99,235,.06), transparent); background-attachment: fixed; }
+  h1, h2, h3 { @apply font-display tracking-tight; }
+  button, a { @apply transition-all duration-200; }
+  button:active { transform: scale(.97); }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #DC202B; outline-offset: 2px; }
+}
+@layer components {
+  .card { @apply rounded-2xl border border-ua-border bg-white/90 shadow-[0_1px_2px_rgba(15,23,42,.04),0_8px_24px_-12px_rgba(15,23,42,.12)] backdrop-blur transition-shadow duration-300 hover:shadow-[0_12px_36px_-12px_rgba(15,23,42,.22)]; }
+  .input { @apply w-full rounded-xl border border-ua-border bg-white px-3 py-2.5 transition focus:border-ua-red focus:ring-4 focus:ring-red-100; }
+  .gradient-text { @apply bg-gradient-to-r from-ua-red via-rose-500 to-orange-500 bg-clip-text text-transparent; }
+  .glass { @apply border border-white/60 bg-white/70 backdrop-blur-xl; }
+}
+button.bg-ua-red, a.bg-ua-red { box-shadow: 0 10px 24px -10px rgba(220,32,43,.7); }
+button.bg-ua-red:hover, a.bg-ua-red:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -10px rgba(220,32,43,.8); }
+.leaflet-container { font-family: inherit; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+button.bg-ua-red, a.bg-ua-red { background-image: linear-gradient(135deg, #DC202B, #F43F5E); }
+button.bg-ua-navy { background-image: linear-gradient(135deg, #111827, #374151); }
+button.bg-green-600 { background-image: linear-gradient(135deg, #16A34A, #22C55E); box-shadow: 0 8px 18px -8px rgba(22,163,74,.7); }
+button.bg-ua-navy:hover, button.bg-green-600:hover { transform: translateY(-2px); }
+table { border-collapse: separate; border-spacing: 0; }
+thead tr { background: linear-gradient(90deg, #F8FAFC, #FFF1F2); }
+tbody tr { transition: background .15s; } tbody tr:hover { background: #FFF7F7; }
+::selection { background: #DC202B; color: #fff; }
+::-webkit-scrollbar { width: 10px; height: 10px; } ::-webkit-scrollbar-thumb { background: linear-gradient(#DC202B, #F43F5E); border-radius: 8px; }
+
+html[data-theme="dark"] body { background-color: #070B14; color: #E2E8F0; background-image: radial-gradient(900px 500px at 80% -10%, rgba(220,32,43,.18), transparent), radial-gradient(700px 400px at -10% 30%, rgba(244,63,94,.10), transparent); background-attachment: fixed; background-size: auto; background-repeat: no-repeat; }html[data-theme="dark"] body h1, html[data-theme="dark"] body h2, html[data-theme="dark"] body h3 { color: #fff; }html[data-theme="dark"] .card { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.10); box-shadow: 0 10px 40px -16px rgba(0,0,0,.6); }html[data-theme="dark"] .card:hover { border-color: rgba(244,63,94,.35); box-shadow: 0 16px 50px -16px rgba(244,63,94,.25); }html[data-theme="dark"] .input { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.12); color: #fff; padding: .7rem .9rem; }html[data-theme="dark"] .input::placeholder { color: #64748B; }html[data-theme="dark"] .input:focus { border-color: #FB7185; box-shadow: 0 0 0 4px rgba(244,63,94,.18); }html[data-theme="dark"] select.input option { background: #0B1220; color: #fff; }html[data-theme="dark"] label.text-sm, html[data-theme="dark"] label.block { color: #CBD5E1; font-weight: 600; }html[data-theme="dark"] label > .input { margin-top: .35rem; }html[data-theme="dark"] body .bg-white { background: rgba(255,255,255,.06); }html[data-theme="dark"] body .bg-slate-100, html[data-theme="dark"] body .bg-slate-200 { background: rgba(255,255,255,.10); }html[data-theme="dark"] body .bg-red-50 { background: rgba(244,63,94,.15); }html[data-theme="dark"] body .text-slate-700, html[data-theme="dark"] body .text-slate-600, html[data-theme="dark"] body .text-slate-500 { color: #94A3B8; }html[data-theme="dark"] body .text-ua-navy { color: #fff; }html[data-theme="dark"] body .text-blue-700 { color: #93C5FD; }html[data-theme="dark"] body .text-amber-600, html[data-theme="dark"] body .text-amber-700 { color: #FBBF24; }html[data-theme="dark"] body .text-green-700 { color: #4ADE80; }html[data-theme="dark"] body .border-ua-border { border-color: rgba(255,255,255,.10); }html[data-theme="dark"] body .hover\:bg-red-50:hover { background: rgba(244,63,94,.15); }html[data-theme="dark"] thead tr { background: rgba(255,255,255,.05); }html[data-theme="dark"] tbody tr:hover { background: rgba(244,63,94,.08); }html[data-theme="dark"] td, html[data-theme="dark"] th { border-color: rgba(255,255,255,.08); }html[data-theme="dark"] .recharts-text { fill: #94A3B8 !important; }html[data-theme="dark"] .recharts-default-tooltip { background: #0B1220 !important; border-color: #334155 !important; }
+
+/* ===== Light theme overrides for the (dark-by-design) Home page ===== */
+html[data-theme="light"] .home-root { background: #F8FAFC; color: #111827; }
+html[data-theme="light"] .home-root h1, html[data-theme="light"] .home-root h2, html[data-theme="light"] .home-root h3 { color: #111827; }
+html[data-theme="light"] .home-root .text-slate-300, html[data-theme="light"] .home-root .text-slate-400 { color: #475569; }
+html[data-theme="light"] .home-root .text-slate-200 { color: #334155; }
+html[data-theme="light"] .home-root .text-white\/20 { color: #CBD5E1; }
+html[data-theme="light"] .home-root .text-rose-300, html[data-theme="light"] .home-root .text-rose-200 { color: #E11D48; }
+html[data-theme="light"] .home-root .bg-white\/10 { background: #E2E8F0; }
+html[data-theme="light"] .home-root .bg-white\/5 { background: #fff; }
+html[data-theme="light"] .home-root .border-white\/10 { border-color: #E2E8F0; }
+html[data-theme="light"] .home-root .hglass { background: #fff; border-color: #E2E8F0; box-shadow: 0 8px 30px -14px rgba(15,23,42,.18); }
+html[data-theme="light"] .home-root .hglass:hover { border-color: #FDA4AF; background: #fff; }
+html[data-theme="light"] .bd-dots { filter: invert(1); }
+
+/* Home: very faint emergency photo background */
+.home-bg { position: absolute; inset: 0 0 auto 0; height: 115vh; pointer-events: none; background: url('/images/emergency-bg.jpg') center / cover no-repeat; opacity: .07; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
+html[data-theme="light"] .home-bg { opacity: .08; }

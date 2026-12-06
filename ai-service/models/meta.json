@@ -1,0 +1,21 @@
+{
+ "acceptance": {
+  "model": "RandomForestClassifier",
+  "accuracy": 0.747,
+  "roc_auc": 0.8,
+  "synthetic": true
+ },
+ "eta": {
+  "model": "GradientBoostingRegressor",
+  "mae_minutes": 2.32,
+  "r2": 0.989,
+  "synthetic": true
+ },
+ "demand": {
+  "model": "GradientBoostingRegressor",
+  "mae": 0.251,
+  "r2": 0.915,
+  "synthetic": true,
+  "note": "Trained on synthetic data; location is not a model feature."
+ }
+}

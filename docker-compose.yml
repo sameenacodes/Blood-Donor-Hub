@@ -1,0 +1,36 @@
+# One-command run:  copy .env.example to .env, edit secrets, then:  docker compose up --build
+# Open http://localhost:8080   (NOTE: written carefully but not tested in the authoring environment)
+services:
+  db:
+    image: mysql:8
+    environment: { MYSQL_ROOT_PASSWORD: "${DB_PASSWORD:?set DB_PASSWORD in .env}" }
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck: { test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${DB_PASSWORD}"], interval: 5s, timeout: 5s, retries: 30 }
+  ai:
+    build: ./ai-service
+  backend:
+    build: ./backend
+    depends_on: { db: { condition: service_healthy }, ai: { condition: service_started } }
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: "${DB_PASSWORD}"
+      DB_NAME: urgentalert_db
+      JWT_SECRET: "${JWT_SECRET:?set JWT_SECRET in .env}"
+      CLIENT_URL: "${CLIENT_URL:-http://localhost:8080}"
+      AI_SERVICE_URL: http://ai:5001
+      ADMIN_EMAIL: "${ADMIN_EMAIL:-admin@urgentalert.local}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env}"
+      HOSPITAL_EMAIL: "${HOSPITAL_EMAIL:-}"
+      HOSPITAL_PASSWORD: "${HOSPITAL_PASSWORD:-}"
+      VAPID_PUBLIC_KEY: "${VAPID_PUBLIC_KEY:-}"
+      VAPID_PRIVATE_KEY: "${VAPID_PRIVATE_KEY:-}"
+      SMS_PROVIDER: "${SMS_PROVIDER:-none}"
+  web:
+    build: ./frontend
+    depends_on: [backend]
+    ports: ["8080:80"]
+volumes: { dbdata: {} }

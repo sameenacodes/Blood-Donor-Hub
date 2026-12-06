@@ -1,0 +1,10 @@
+import { useState } from 'react'; import { motion } from 'framer-motion'; import { MapContainer, TileLayer, Marker, useMapEvents } from 'react-leaflet'; import L from 'leaflet'; import 'leaflet/dist/leaflet.css';
+export const Waveform = () => <div className="mt-3 flex h-8 items-end gap-1" aria-label="Listening">{[...Array(14)].map((_, i) => <motion.span key={i} className="w-1 rounded bg-ua-red" animate={{ height: [6, 28, 10, 22, 6] }} transition={{ repeat: Infinity, duration: 0.9, delay: i * 0.06 }} />)}</div>;
+export const Heartbeat = () => <svg viewBox="0 0 400 60" className="mx-auto mt-8 h-12 w-full max-w-md" aria-hidden="true"><motion.path d="M0 30 H120 L140 8 L165 52 L185 30 H400" fill="none" stroke="#DC202B" strokeWidth="3" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: [0, 1, 1], opacity: [1, 1, 0] }} transition={{ repeat: Infinity, duration: 2.6, ease: 'easeInOut' }} /></svg>;
+const pin = L.divIcon({ className: '', html: '<div style="width:18px;height:18px;border-radius:50%;background:#DC202B;border:3px solid #fff;box-shadow:0 0 0 2px #DC202B55"></div>', iconSize: [18, 18], iconAnchor: [9, 9] });
+function Click({ on }: { on: (lat: number, lng: number) => void }) { useMapEvents({ click: e => on(e.latlng.lat, e.latlng.lng) }); return null; }
+export function LocationPicker({ lat, lng, onPick }: { lat: string; lng: string; onPick: (la: string, ln: string) => void }) {
+  const [c] = useState<[number, number]>(lat && lng ? [+lat, +lng] : [9.172, 77.868]);
+  return (<div><div className="h-56 overflow-hidden rounded-2xl border border-ua-border"><MapContainer center={c} zoom={12} className="h-full w-full"><TileLayer attribution="&copy; OpenStreetMap contributors" url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" />
+    <Click on={(a, b) => onPick(a.toFixed(6), b.toFixed(6))} />{lat && lng && <Marker position={[+lat, +lng]} icon={pin} />}</MapContainer></div><p className="mt-1 text-xs text-slate-500">Tap the map to set the hospital location. The default view is only a starting point.</p></div>);
+}
